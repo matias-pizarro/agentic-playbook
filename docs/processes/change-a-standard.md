@@ -13,7 +13,7 @@ How the rules in [CONSTANTS.md](../../imported/infra/CONSTANTS.md) "Production" 
 
 architect reads a component's work, never changes it, at two points:
 
-- **its perimeter or ticket**, before code: the cheapest point to catch a divergence;
+- **its perimeter or work item**, before code: the cheapest point to catch a divergence;
 - **its branch before the merge into integration**: names, labels, addresses, keys and access, protection, the catalog, the conf, the scripts' shape, and what the component gives and needs from the others.
 
 The README's four parts and its diagrams are checked by seat `librarian` before the same merge (PA-Q39; rules.md rule 16). Each finding reaches the user. A finding between components, or a README missing a part, holds the merge until the user answers it; "backlog" releases it. The seat's own code review, on a different model, remains the review of its code.
