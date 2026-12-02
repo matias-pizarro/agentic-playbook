@@ -24,9 +24,9 @@ Dashed lines run inside WireGuard. Every client is a WireGuard peer of the basti
 - **Your laptop** (10.131.0.2) reaches every server.
 - **The agents' deploy peer**, interface `prod-agt-deploy` (10.131.0.3), is up for deploys only.
 - **Three peers are held by the bastion to 10.130.1.10:443**, the proxy's address for Vikunja and Zulip:
-  - `vikunja-agents` (10.131.0.4), the agents' HTTPS and MCP access, always up;
-  - your phone (10.131.0.5);
-  - the sandbox host (10.131.0.6).
+    - `vikunja-agents` (10.131.0.4), the agents' HTTPS and MCP access, always up;
+    - your phone (10.131.0.5);
+    - the sandbox host (10.131.0.6).
 
 ## Why this shape
 
@@ -43,7 +43,11 @@ Dashed lines run inside WireGuard. Every client is a WireGuard peer of the basti
 
 ![How a deploy reaches a private server](deploy-flow.svg)
 
-The agents' jail shares the host's network but cannot send from a tunnel address. The host's pf therefore rewrites the jail's traffic to the agents' peer address, 10.131.0.3. The bastion routes a peer's traffic into the network untranslated, so a server sees the peer's own address, and the network's default route, via the bastion, carries the replies back ([CONSTANTS.md](../../imported/infra/CONSTANTS.md) "Deploys into the private network"). The user brings the agents' tunnel up for a deploy and down after. The steps: [Deploying a component](../processes/deploy-a-component.md).
+The agents' jail shares the host's network but cannot send from a tunnel address. The host's pf therefore rewrites the jail's traffic to the agents' peer address, 10.131.0.3.
+
+The bastion routes a peer's traffic into the network untranslated, so a server sees the peer's own address, and the network's default route, via the bastion, carries the replies back ([CONSTANTS.md](../../imported/infra/CONSTANTS.md) "Deploys into the private network").
+
+The user brings the agents' tunnel up for a deploy and down after. The steps: [Deploying a component](../processes/deploy-a-component.md).
 
 ## What stays the user's
 

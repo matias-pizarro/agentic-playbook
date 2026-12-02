@@ -1,6 +1,14 @@
 # Setting up the ACME validation zone
 
-Your steps to set the zone up again, for a new domain or a lost project. `cecinestpasundomaine.de` is the zone that answers Let's Encrypt's DNS-01 challenges for `vikunja.dkl.cat`, `zulip.dkl.cat` and `sylve.dkl.cat`, alone in a Hetzner project of its own, with a token that reaches nothing else ([CONSTANTS.md](../../imported/infra/CONSTANTS.md), "Certificates"; Vikunja task 138, DNS-01 1/3). Why this design, and what a stolen token could do: the findings of task 137, `.scratch/prod-architect/research-dns01.md` in src. The domain carries nothing else (the user, PA-Q84, "use cecinestpasundomaine.de", 18 Nov 02:17).
+Your steps to set the zone up again, for a new domain or a lost project.
+
+## The zone
+
+`cecinestpasundomaine.de` is the zone that answers Let's Encrypt's DNS-01 challenges for `vikunja.dkl.cat`, `zulip.dkl.cat` and `sylve.dkl.cat`, alone in a Hetzner project of its own, with a token that reaches nothing else ([CONSTANTS.md](../../imported/infra/CONSTANTS.md), "Certificates"; Vikunja task 138, DNS-01 1/3). The domain carries nothing else (the user, PA-Q84, "use cecinestpasundomaine.de", 18 Nov 02:17).
+
+Why this design, and what a stolen token could do: the findings of task 137, `.scratch/prod-architect/research-dns01.md` in src.
+
+## The steps
 
 Steps 1 to 4 are yours, in the Hetzner Console and at the registrar. Steps 5 to 7 are reads a seat runs from the agents' jail once you give it the token. The seat reads each output as yes or no, and a command's error or an empty DNS answer as failed, never as no.
 
