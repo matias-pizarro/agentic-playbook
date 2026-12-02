@@ -1,6 +1,6 @@
 # Request journeys
 
-How an incoming request travels through the network, and how a certificate is renewed. Plain arrows are `vikunja.dkl.cat`, as it runs today. Each orange band, just below an arrow, is the same step for `zulip.dkl.cat`, as decided but not yet built (PA-Q122; Vikunja tasks 194 and 195).
+How an incoming request travels through the network, and how a certificate is renewed. Plain arrows are `vikunja.dkl.cat`. Each orange band, just below an arrow, is the same step for `zulip.dkl.cat`. Both run today (PA-Q122; Vikunja tasks 194 and 195, done).
 
 ## A user's request
 
