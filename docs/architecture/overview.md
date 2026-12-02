@@ -12,6 +12,7 @@ Production is one Hetzner Cloud project, `agentic-workflows`, in Falkenstein (`f
 | `sylve` | `sylve-server`, 10.130.1.11, running Sylve, which manages jails. Its jails include the reverse proxy, which serves every web UI over TLS. |
 | `vikunja` | The board: Vikunja and its PostgreSQL primary and replica, in jails on `sylve-server`, at `https://vikunja.dkl.cat/`. |
 | `zulip` | The messenger, the phone's way to the seats: `zulip-server`, 10.130.1.12, at `https://zulip.dkl.cat/`. |
+| `poudriere` | The package builds: `poudriere-server`, 10.130.1.13, running Sylve, whose jails build FreeBSD packages and serve them as a signed pkg repo. No server installs from it yet. |
 | `playbook` | This site, served locally. |
 
 ![The production platform](platform.svg)

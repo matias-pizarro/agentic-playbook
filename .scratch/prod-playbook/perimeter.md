@@ -77,3 +77,4 @@ The term "remote sandbox" (the user, "it should be `remote sandboxes` instead of
 - LB-Q22, "LB-Q22: Yes" (the user, librarian pane, 2 Dec 2026 20:33): tier `docs`, in two changes.
   - **Now:** `poudriere-server`, deployed 20:22, gets a `poudriere` row in the overview's components table, and `poudriere-server` with its disk `poudriere-state` go on the `platform` diagram. The render is shown to the user before the commit.
   - **At poudriere's plan steps 5 and 6** (the `pkg` records and the proxy): the held-peers line, the proxy's and the zone's names, and `acme-validation-zone.md`'s names, as a second change.
+- LB-Q23, "LB-Q23 yes" (the user, librarian pane, 2 Dec 2026 20:45): the render approved and committed as shown, `prod-playbook-work/renders/lb-q22/platform-new.png`, byte-identical (`cmp`) to the committed `platform.svg`. It adds `poudriere-server` with `poudriere-state` to the `platform` diagram, and a `poudriere` row to the overview's components table.

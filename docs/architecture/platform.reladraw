@@ -60,6 +60,9 @@ node project.net.sylve.bridge.pg.icon  icon: box  1 left of project.net.sylve.br
 node project.net.zulip "zulip-server  10.130.1.12 / [dim]VM: Zulip, reached through the proxy[/dim]" (inside top, align: left)  style: server  min-width: 36
   6 below project.net.sylve  left even with project.net.sylve.bridge.proxy
 node project.net.zulip.icon  icon: server  1 left of project.net.zulip text  join-with: project.net.zulip text
+node project.net.poudriere "poudriere-server  10.130.1.13 / [dim]VM: Sylve; jails poudriere, pkgrepo, pkgclient[/dim] / [dim]builds packages, serves the signed repo[/dim]" (inside top, align: left)  style: server  min-width: 36
+  3 below project.net.zulip  left even with project.net.zulip
+node project.net.poudriere.icon  icon: server  1 left of project.net.poudriere text  join-with: project.net.poudriere text
 
 // Each disk right of the network, level with the server it is attached to.
 node project.netdisk "net-state / [dim]cloud disk: WireGuard and ssh host keys[/dim]" (inside top, align: left)  style: disk
@@ -71,6 +74,9 @@ node project.sdisk.icon  icon: hard-drive  1 left of project.sdisk text  join-wi
 node project.zdisk "zulip-state / [dim]cloud disk, encrypted[/dim]" (inside top, align: left)  style: disk
   left even with project.netdisk  even with project.net.zulip
 node project.zdisk.icon  icon: hard-drive  1 left of project.zdisk text  join-with: project.zdisk text
+node project.pdisk "poudriere-state / [dim]cloud disk: builds, packages, signing key, encrypted[/dim]" (inside top, align: left)  style: disk
+  left even with project.netdisk  even with project.net.poudriere
+node project.pdisk.icon  icon: hard-drive  1 left of project.pdisk text  join-with: project.pdisk text
 
 node project.zone "zone dkl.cat / [dim]gw-net, <component>.private;[/dim] / [dim]vikunja, zulip, sylve (private addresses);[/dim] / [dim]their DNS-01 challenge CNAMEs[/dim]" (inside top, align: left)  style: zone
   below project.fw (gap: wide)  left even with project.fw
@@ -100,6 +106,7 @@ edge project.net.sylve.bridge.proxy -> project.net.zulip  "https :443" (at: 7/8)
 edge project.netdisk -> project.net.bastion  "attached"  style: mount  from: left  to: right
 edge project.sdisk -> project.net.sylve  "attached"  style: mount  from: left  to: right
 edge project.zdisk -> project.net.zulip  "attached"  style: mount  from: left  to: right
+edge project.pdisk -> project.net.poudriere  "attached"  style: mount  from: left  to: right
 
 node legend "Boxes: brick wall, orange = firewall, one row per rule. Blue outline with a network sign = network (a container: what is inside is on it). Green with a server rack = server or VM. Violet with a box = jail, inside its server's network. Red with a hard drive = cloud disk. Laptop = a WireGuard peer outside the project, each with its own tunnel. Folded page with a signpost = DNS zone. Circle = the internet. Plain grey = cloud project. / Lines: thick blue dashed = WireGuard tunnel; solid = traffic, labelled protocol and port; dotted = a disk attached." (wrap: 100)
   shape: none  below project (gap: tight)  left even with project
