@@ -33,7 +33,7 @@ Dashed lines run inside WireGuard. Every client is a WireGuard peer of the basti
 - **One way in, one way out.** Servers on the private network have no public address. The bastion is the network's gateway to the internet (NAT out) and, through WireGuard, the only way in. The firewall in front of it lets in only ssh, WireGuard and ICMP, and the bastion takes public ssh only in the 2 minutes after a boot, the failsafe; otherwise ssh comes over WireGuard ([net's README](../../imported/infra/net/README.md), "The bastion"). That leaves few doors, each watched (the user's plan, 14 Nov 2026).
 - **No web port on the internet.** Every web UI is served on the private network only, to WireGuard peers. The reverse proxy, a jail on `sylve-server`, serves Vikunja and Zulip at 10.130.1.10:443 and Sylve at 10.130.1.11:443, telling them apart by name (SNI). Their certificates come from Let's Encrypt by DNS-01, so no port is opened for them ([SECURITY.md](../../imported/infra/SECURITY.md) "Exposure", and [CONSTANTS.md](../../imported/infra/CONSTANTS.md) "Certificates"; PA-Q103, PA-Q121).
 - **Deploys go through WireGuard too.** Agents deploy from their own peer, not by ssh forwarded through the bastion, so the bastion holds no component's key (PA-Q23, PA-Q41).
-- **Servers are disposable; state lives on cloud disks.** Each server's state is on its own cloud disk: `net-state`, `sylve-state` (every jail's data) and `zulip-state`. Rebuilding a server keeps its state, and wiping the state is a decision of its own (the user, 15 Nov 2026 00:55).
+- **Servers are disposable; state lives on cloud disks.** Each server's state is on its own cloud disk: `net-state`, `sylve-state` (every jail's data), `zulip-state` and `poudriere-state` (the builds, the packages and the signing key). Rebuilding a server keeps its state, and wiping the state is a decision of its own (the user, 15 Nov 2026 00:55).
 - **Protected from deletion.** Every resource that Hetzner can protect is protected. Production has no script that deletes anything, and replacing a server is the user's step (PN-Q3).
 - **Owned by components, not by agents.** A resource carries the label `component=<component>` and a name starting `<component>-`, so it stays maintainable after the agent that built it is gone (PA-Q12).
 - **Peers routed, not translated.** A private server sees which WireGuard peer it talks to. The image's ssh rate limit therefore locks out only the peer that trips it, not every peer at once. The peers need no route of their own: the network's default route through the bastion carries their replies (PA-Q49, PN-Q35).
@@ -53,8 +53,8 @@ The user brings the agents' tunnel up for a deploy and down after. The steps: [D
 
 Some resources carry no component label, and no component changes them:
 
-- the `role=admin` SSH keys;
-- the server image;
+- the `role=admin` and `user=<name>` SSH keys;
+- the server images;
 - the records the zone held before it came into the project ([CONSTANTS.md](../../imported/infra/CONSTANTS.md), PA-Q31).
 
-The read-write token exists only for a deploy; the user deletes it after.
+The read-write token is meant to exist only for a deploy, and the user deletes it after. It has been kept since 15 Nov 2026, a known gap ([SECURITY.md](../../imported/infra/SECURITY.md), "Known gaps").
