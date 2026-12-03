@@ -8,7 +8,7 @@ Production is one Hetzner Cloud project, `agentic-workflows`, in Falkenstein (`f
 
 | Component | What it is |
 |---|---|
-| `net` | The private network 10.130.0.0/16, the bastion `net-bastion` (the network's only way in and out), the firewall and the zone `dkl.cat`. |
+| `net` | The private network 10.130.0.0/16, the bastion `net-bastion` (the network's only way in and out, and its resolver for the private names), the firewall and the zone `dkl.cat`. |
 | `sylve` | `sylve-server`, 10.130.1.11, running Sylve, which manages jails. Its jails include the reverse proxy, which serves every web UI over TLS. |
 | `vikunja` | The board: Vikunja and its PostgreSQL primary and replica, in jails on `sylve-server`, at `https://vikunja.dkl.cat/`. |
 | `zulip` | The messenger, the phone's way to the seats: `zulip-server`, 10.130.1.12, at `https://zulip.dkl.cat/`. |
@@ -37,7 +37,7 @@ Dashed lines run inside WireGuard. Every client is a WireGuard peer of the basti
 - **Protected from deletion.** Every resource that Hetzner can protect is protected. Production has no script that deletes anything, and replacing a server is the user's step (PN-Q3).
 - **Owned by components, not by agents.** A resource carries the label `component=<component>` and a name starting `<component>-`, so it stays maintainable after the agent that built it is gone (PA-Q12).
 - **Peers routed, not translated.** A private server sees which WireGuard peer it talks to. The image's ssh rate limit therefore locks out only the peer that trips it, not every peer at once. The peers need no route of their own: the network's default route through the bastion carries their replies (PA-Q49, PN-Q35).
-- **Fixed addresses and names.** Each server, jail and peer has a fixed address, and each server a name under `private.dkl.cat`, all from one table in [CONSTANTS.md](../../imported/infra/CONSTANTS.md) (PA-Q20).
+- **Fixed addresses and names.** Each server, jail and peer has a fixed address, and each server and jail a name under `private.dkl.cat`, all from one table in [CONSTANTS.md](../../imported/infra/CONSTANTS.md) (PA-Q20). The bastion answers these names to the network and to your laptop alone, and a jail's name is never published in public DNS ([net's README](../../imported/infra/net/README.md), "The bastion"; task 218).
 
 ## How a deploy reaches a server
 
