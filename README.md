@@ -23,4 +23,4 @@ The export `NO_MKDOCS_2_WARNING=true DISABLE_MKDOCS_2_WARNING=true` silences the
 
 ## Writing here
 
-Each writer works on a `feat/<topic>` branch in its own worktree; seat `librarian` merges into `main` with `git merge --no-ff` once the strict build passes on the branch. A new page needs a line in `docs-site/nav.md`, added in the same commit: the strict build fails on a page missing from the nav, and on a nav glob matching nothing.
+Each writer works on a branch named as agentic_workflow's rules.md rule 9 says, `<kind>/<id>-<slug>` for a work item in the tracker and `<kind>/<slug>` otherwise, in its own worktree; seat `librarian` merges into `main` with `git merge --no-ff` once the strict build passes on the branch. A new page needs a line in `docs-site/nav.md`, added in the same commit: the strict build fails on a page missing from the nav, and on a nav glob matching nothing.
