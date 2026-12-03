@@ -93,3 +93,6 @@ The term "remote sandbox" (the user, "it should be `remote sandboxes` instead of
   - **The line:** `poudriere-server` → `sylve-server`, solid, `ssh :22`, up a corridor left of `zulip-server` with one bend, `sylve-server` padded 10 on its left to make it.
   - **The labels:** `poudriere-server` pulls sylve-server's jail data each night, and `poudriere-state` holds sylve-server's copies.
   - **Still owed:** task 238's egress jail, once that task merges.
+- LB-Q38, "yes" (the user, librarian pane, 4 Dec 2026 00:31): for librarian's move to the sandbox (readiness round, `/shared/agentic-workflow/files/window-prep-2026-12-04-0023/librarian.md`), project `agentic-workflow` gets a deploy key with write access to agentic_workflow, for librarian now and for coach when coach moves.
+  - **Why not patches through coach:** at 00:30 the user asked "what's the problem with agentic_workflow keys entering the sandbox? we already are working under the assumprion that any agent can be compromised, local or remote". A deploy key reaches no further than the agents on the host already reach with git's cached credential.
+  - **The user's steps:** `sandbox project add-key agentic-workflow --repo` for agentic_workflow on sandbox-host-1, then the key registered on GitHub with write access.
