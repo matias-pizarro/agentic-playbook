@@ -44,7 +44,7 @@ node project.net.icon  icon: network  1 left of project.net text  join-with: pro
 
 node project.net.bastion "net-bastion  10.130.0.2 / [dim]VM: public IPv4 and IPv6,[/dim] / [dim]WireGuard in, NAT out[/dim]" (inside top, align: left)  style: server  min-height: 22
 node project.net.bastion.icon  icon: server  1 left of project.net.bastion text  join-with: project.net.bastion text
-node project.net.sylve "sylve-server  10.130.1.11, alias 10.130.1.10 / [dim]VM: Sylve[/dim]" (inside top, align: left)  style: server
+node project.net.sylve "sylve-server  10.130.1.11, alias 10.130.1.10 / [dim]VM: Sylve[/dim]" (inside top, align: left)  style: server  padding-left: 10
   3 below project.net.bastion  left even with project.net.bastion
 node project.net.sylve.icon  icon: server  1 left of project.net.sylve text  join-with: project.net.sylve text
 node project.net.sylve.bridge "jails' bridge  10.132.0.0/24 / [dim]internal network[/dim]" (inside top, align: left)  style: network  padding-bottom: 4
@@ -60,7 +60,7 @@ node project.net.sylve.bridge.pg.icon  icon: box  1 left of project.net.sylve.br
 node project.net.zulip "zulip-server  10.130.1.12 / [dim]VM: Zulip, reached through the proxy[/dim]" (inside top, align: left)  style: server  min-width: 36
   6 below project.net.sylve  left even with project.net.sylve.bridge.proxy
 node project.net.zulip.icon  icon: server  1 left of project.net.zulip text  join-with: project.net.zulip text
-node project.net.poudriere "poudriere-server  10.130.1.13 / [dim]VM: Sylve; jails poudriere, pkgrepo, pkgclient[/dim] / [dim]builds packages, serves the signed repo[/dim]" (inside top, align: left)  style: server  min-width: 36
+node project.net.poudriere "poudriere-server  10.130.1.13 / [dim]VM: Sylve; jails poudriere, pkgrepo, pkgclient[/dim] / [dim]builds packages, serves the signed repo;[/dim] / [dim]pulls sylve-server's jail data each night[/dim]" (inside top, align: left)  style: server  min-width: 36
   3 below project.net.zulip  left even with project.net.zulip
 node project.net.poudriere.icon  icon: server  1 left of project.net.poudriere text  join-with: project.net.poudriere text
 
@@ -74,7 +74,7 @@ node project.sdisk.icon  icon: hard-drive  1 left of project.sdisk text  join-wi
 node project.zdisk "zulip-state / [dim]cloud disk, encrypted[/dim]" (inside top, align: left)  style: disk
   left even with project.netdisk  even with project.net.zulip
 node project.zdisk.icon  icon: hard-drive  1 left of project.zdisk text  join-with: project.zdisk text
-node project.pdisk "poudriere-state / [dim]cloud disk: builds, packages, signing key, encrypted[/dim]" (inside top, align: left)  style: disk
+node project.pdisk "poudriere-state / [dim]cloud disk: builds, packages, signing key,[/dim] / [dim]sylve-server's copies; encrypted[/dim]" (inside top, align: left)  style: disk
   left even with project.netdisk  even with project.net.poudriere
 node project.pdisk.icon  icon: hard-drive  1 left of project.pdisk text  join-with: project.pdisk text
 
@@ -107,6 +107,10 @@ edge project.netdisk -> project.net.bastion  "attached"  style: mount  from: lef
 edge project.sdisk -> project.net.sylve  "attached"  style: mount  from: left  to: right
 edge project.zdisk -> project.net.zulip  "attached"  style: mount  from: left  to: right
 edge project.pdisk -> project.net.poudriere  "attached"  style: mount  from: left  to: right
+
+// The nightly copies: poudriere-server pulls sylve-server's jail data (raw zfs send over ssh, task 237), up the corridor left of zulip-server.
+point copyturn  5 right of project.net.sylve bottom-left
+edge project.net.poudriere -> project.net.sylve  "ssh :22"  from: left  to: bottom, even with copyturn
 
 node legend "Boxes: brick wall, orange = firewall, one row per rule. Blue outline with a network sign = network (a container: what is inside is on it). Green with a server rack = server or VM. Violet with a box = jail, inside its server's network. Red with a hard drive = cloud disk. Laptop = a WireGuard peer outside the project, each with its own tunnel. Folded page with a signpost = DNS zone. Circle = the internet. Plain grey = cloud project. / Lines: thick blue dashed = WireGuard tunnel; solid = traffic, labelled protocol and port; dotted = a disk attached." (wrap: 100)
   shape: none  below project (gap: tight)  left even with project
