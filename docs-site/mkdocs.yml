@@ -9,10 +9,12 @@ docs_dir: ..
 # -d; serve builds into a temp dir.
 # Added to MkDocs' default exclusions, `.*` and `/templates/`: .scratch/ is
 # the only dot-directory with pages in the nav; docs-site/ holds this config,
-# the nav file and the theme override, none of them pages.
+# the nav file and the theme override, none of them pages; tools/ holds
+# librarian's checks.
 exclude_docs: |
   !/.scratch/
   /docs-site/
+  /tools/
 # The infra pages imported from src at this commit (PP-Q7): the import
 # command in the README reads it, and every imported page names it.
 extra:
