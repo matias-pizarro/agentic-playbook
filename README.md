@@ -24,3 +24,13 @@ The export `NO_MKDOCS_2_WARNING=true DISABLE_MKDOCS_2_WARNING=true` silences the
 ## Writing here
 
 Each writer works on a branch named as agentic_workflow's rules.md rule 9 says, `<kind>/<id>-<slug>` for a work item in the tracker and `<kind>/<slug>` otherwise, in its own worktree; seat `librarian` merges into `main` with `git merge --no-ff` once the strict build passes on the branch. A new page needs a line in `docs-site/nav.md`, added in the same commit: the strict build fails on a page missing from the nav, and on a nav glob matching nothing.
+
+## Librarian's checks
+
+In `tools/`, outside the site. Run each Python one with `.venv/bin/python -I`:
+
+- **`style-audit.py <file.md>...`:** the measurable failures of agentic_workflow's writing.md layout rules, one line per finding; `style-audit-report.py` groups them by owner.
+- **`words-only.py <old.md> <new.md>`:** whether a style sweep keeps the same words, in any order (LB-Q24 (a), LB-Q25).
+- **`dash-in-p.py <file.md>...`:** the lists MkDocs breaks.
+- **`sweep-check.sh <repo> <base> <head> <out dir>`:** the three above on every `.md` file a branch changes.
+- **`test/crawl.sh <base url> test/pages`:** fetches every page the site lists, and every internal link and image on them, and counts the failures. Run it after each build, against the served site; `test/pages` holds the 26 pages, under `http://127.0.0.1:8000`.
