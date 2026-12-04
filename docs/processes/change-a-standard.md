@@ -1,12 +1,12 @@
 # Changing a standard, and review before merge
 
-How the rules in [CONSTANTS.md](../../imported/infra/CONSTANTS.md) "Production" change, and how each component's work is checked against them. Seat `architect` keeps the components in step; the user decides.
+How the rules in [CONSTANTS.md](../../imported/infra/CONSTANTS.md) section 6 change, and how each component's work is checked against them. Seat `architect` keeps the components in step; the user decides.
 
 ## A rule changes
 
 1. A seat, or architect's review, finds that a rule is missing, wrong, or read two ways. The seat asks in its own pane or reports to the lead; architect puts it to the user as one question in its pane, with each seat's position, the options with their effort and tradeoffs, and a recommendation.
 2. The user answers in architect's pane.
-3. architect writes the rule into `infra/CONSTANTS.md` on its branch, quoting the user's words and time, and merges it on the lead's authorisation. No other seat edits the production rules, so they never conflict.
+3. architect writes the rule into `infra/CONSTANTS.md` on its branch, quoting the user's words and time, and merges it on the lead's authorisation. No other seat edits those rules, so they never conflict.
 4. The lead relays the decision to the seats it touches; each merges integration into its branch and applies it.
 
 ## Review before merge

@@ -1,10 +1,10 @@
-# Production playbook
+# The agentic-workflows playbook
 
-How production is built and kept running: the Hetzner Cloud project `agentic-workflows`, its components (net, sylve, vikunja, zulip), its architecture and processes, and the resources catalog.
+How the Hetzner Cloud project `agentic-workflows` is built and kept running: its components (net, sylve, vikunja, zulip, poudriere), its architecture and processes, and the resources catalog.
 
 - **Architecture, Processes**: the platform as it runs and the steps that operate it, kept by seat `librarian`, their facts checked by `architect`.
 - **Infrastructure (from src)**: the infra READMEs and `infra/CONSTANTS.md`, imported from src at the commit `docs-site/mkdocs.yml` names (`extra.src_commit`). Their code and rules live in src; each such page names its commit.
-- **Resources catalog**: every resource in the production project, generated from the project by src's `infra/net/catalog` with the read-only token, at the same src commit; a copy taken when the site was built.
+- **Resources catalog**: every resource in the cloud project `agentic-workflows`, generated from the project by src's `infra/net/catalog` with the read-only token, at the same src commit; a copy taken when the site was built.
 
 The playbook names where each secret lives and never holds one.
 
