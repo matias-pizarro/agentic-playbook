@@ -2,8 +2,8 @@
 # freebsd-oci-containers' sites (PP-Q1, PP-Q13).
 # The site is the repo itself, built in place: docs_dir is the repo root,
 # one level up, since MkDocs refuses a docs_dir that holds its own config.
-site_name: Production playbook
-site_description: Architecture, processes, technical details and resources catalog of the agentic-workflows production project
+site_name: The agentic-workflows playbook
+site_description: Architecture, processes, technical details and resources catalog of the Hetzner Cloud project agentic-workflows
 docs_dir: ..
 # No site_dir: MkDocs refuses one inside docs_dir. A build names its own with
 # -d; serve builds into a temp dir.

@@ -27,7 +27,7 @@ style step      fill: #1c1c22  border: #5a5a68  corners: sharp
 style acts      line: (pattern: dash-dot, thickness: thin)
 // ---------------------------------------------------------------------------
 
-// The production platform as it runs: the Hetzner Cloud project agentic-workflows.
+// The platform as it runs: the Hetzner Cloud project agentic-workflows.
 
 node project "Hetzner Cloud project agentic-workflows / [dim]fsn1, network zone eu-central[/dim]" (inside top, align: left)  style: project
 
