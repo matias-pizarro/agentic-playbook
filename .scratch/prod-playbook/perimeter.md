@@ -106,3 +106,6 @@ The term "remote sandbox" (the user, "it should be `remote sandboxes` instead of
 - The user, librarian pane, 5 Dec 2026, "yta" (08:58), confirmed as yes to both by "yes" to LB-Q47 (09:00):
   - **LB-Q45:** `docs/playbook-static-copy` at `02d6666` approved to merge into `main` and push. After librarian's move, each merge and import publishes the playbook to `/shared/agentic-workflow/html/playbook/` with `docs-site/static.yml` (README, "Publish it").
   - **LB-Q46:** until ops brings the read-only token into `sandbox-host-1-1`, each import reuses the catalog page of librarian's last laptop import, carried over in `/shared`; a new one is made once the token is there.
+- A standing instruction (the user, lead pane, 5 Dec 2026 09:20, relayed by the lead at 09:21): "please make sure, now and going forward, that docs uses matt pococks writing fore agents skill when working on agent prompts/rules/guidelines".
+  - **What it covers:** every change of librarian's to an agent prompt, rule, skill, `AGENTS.md`, brief template or guideline.
+  - **How:** librarian reads `/home/mpizarro/.agents/skills/writing-for-agents/SKILL.md` at the start of such work, and writes the change with it.
