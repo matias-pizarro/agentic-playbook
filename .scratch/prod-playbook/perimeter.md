@@ -103,3 +103,6 @@ The term "remote sandbox" (the user, "it should be `remote sandboxes` instead of
   - **LB-Q43, "Yes":** `docs/259-name-the-assets` at `68e48d9` approved to merge into `main` and push.
   - **LB-Q39, "Probably, but let's tackle this later. backlog the docs jail for now":** the docs jail goes to `.scratch/backlog.md`, with LB-Q40 ("Yes": served on 10.130.1.10:443 to Vikunja's `tls_peers`) and LB-Q41 ("Yes": the jail's inside is librarian's, component `playbook`).
 - LB-Q44, "yes" (the user, librarian pane, 4 Dec 2026 22:46): `docs/glossary-vault` at `6b79fd8` approved to merge into `main` and push. The glossary's Component line names `vault`, in `sandbox-hosts-prod` beside `sandbox-host`, after src `592cec7c` (ADR-0011). Tier `docs`, librarian's choice under rule 1.
+- The user, librarian pane, 5 Dec 2026, "yta" (08:58), confirmed as yes to both by "yes" to LB-Q47 (09:00):
+  - **LB-Q45:** `docs/playbook-static-copy` at `02d6666` approved to merge into `main` and push. After librarian's move, each merge and import publishes the playbook to `/shared/agentic-workflow/html/playbook/` with `docs-site/static.yml` (README, "Publish it").
+  - **LB-Q46:** until ops brings the read-only token into `sandbox-host-1-1`, each import reuses the catalog page of librarian's last laptop import, carried over in `/shared`; a new one is made once the token is there.

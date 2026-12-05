@@ -21,6 +21,18 @@ Run from the repo root; each command is safe to rerun.
 
 The export `NO_MKDOCS_2_WARNING=true DISABLE_MKDOCS_2_WARNING=true` silences the MkDocs 2.0 banners, as in src.
 
+## Publish it
+
+Once librarian works in a sandbox, the user reads the playbook as files on the shared volume, at `/shared/agentic-workflow/html/playbook/index.html`, rather than from a server (LB-Q36, the user, 4 Dec 2026 21:21). After each merge into `main` and each import, from the repo root, after step 4:
+
+```sh
+uv run mkdocs build --strict -f docs-site/static.yml -d /shared/agentic-workflow/html/playbook
+```
+
+- **What differs from step 5:** `docs-site/static.yml` is `mkdocs.yml` with links that name each page's file, and a search that runs without a server.
+- **Its check:** `.venv/bin/python -I tools/file-links.py /shared/agentic-workflow/html/playbook` reads every relative link and image on every page, and counts those whose file is missing.
+- **When the user sees it:** within about 10 s of the build, while their WireGuard peer and rclone mount are up.
+
 ## Writing here
 
 Each writer works on a branch named as agentic_workflow's rules.md rule 9 says, `<kind>/<id>-<slug>` for a work item in the tracker and `<kind>/<slug>` otherwise, in its own worktree; seat `librarian` merges into `main` with `git merge --no-ff` once the strict build passes on the branch. A new page needs a line in `docs-site/nav.md`, added in the same commit: the strict build fails on a page missing from the nav, and on a nav glob matching nothing.
