@@ -13,7 +13,7 @@ The team's own services run in one Hetzner Cloud project, `agentic-workflows`, i
 | `vikunja` | The board: Vikunja and its PostgreSQL primary and replica, in jails on `sylve-server`, at `https://vikunja.dkl.cat/`. |
 | `zulip` | The messenger, the phone's way to the seats: `zulip-server`, 10.130.1.12, at `https://zulip.dkl.cat/`. |
 | `poudriere` | The package builds: `poudriere-server`, 10.130.1.13, running Sylve, whose jails build FreeBSD packages and serve them as a signed pkg repo. No server installs from it yet. |
-| `playbook` | This site, served locally. |
+| `playbook` | This site: a static copy on the shared volume, `/shared/agentic-workflow/html/playbook/`, built after each merge and import, with no server (LB-Q36). |
 
 ![The platform in agentic-workflows](platform.svg)
 
