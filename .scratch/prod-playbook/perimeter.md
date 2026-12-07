@@ -112,3 +112,4 @@ The term "remote sandbox" (the user, "it should be `remote sandboxes` instead of
 - The user, librarian pane, 7 Dec 2026 15:52 UTC, on the 7 Dec drift read (`/shared/agentic-workflow/files/librarian/drift-2026-12-07/drift.md`):
   - **LB-Q48, "Yes":** `docs/drift-2026-12-07` at `2c8e90c` read and approved to merge into `main` and publish. The overview's `playbook` row now names the static copy on `/shared` (LB-Q36).
   - **LB-Q49, "Yes":** librarian adds `locksmith` to agentic_workflow's `GLOSSARY.md` "Builder" list on a docs branch, for the user's read before it merges.
+  - **LB-Q50, "yes" (15:55 UTC):** the user read `docs/glossary-locksmith` at `24fc984`. It goes to the lead for merge authorisation.
