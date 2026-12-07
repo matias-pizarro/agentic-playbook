@@ -109,3 +109,6 @@ The term "remote sandbox" (the user, "it should be `remote sandboxes` instead of
 - A standing instruction (the user, lead pane, 5 Dec 2026 09:20, relayed by the lead at 09:21): "please make sure, now and going forward, that docs uses matt pococks writing fore agents skill when working on agent prompts/rules/guidelines".
   - **What it covers:** every change of librarian's to an agent prompt, rule, skill, `AGENTS.md`, brief template or guideline.
   - **How:** librarian reads `/home/mpizarro/.agents/skills/writing-for-agents/SKILL.md` at the start of such work, and writes the change with it.
+- The user, librarian pane, 7 Dec 2026 15:52 UTC, on the 7 Dec drift read (`/shared/agentic-workflow/files/librarian/drift-2026-12-07/drift.md`):
+  - **LB-Q48, "Yes":** `docs/drift-2026-12-07` at `2c8e90c` read and approved to merge into `main` and publish. The overview's `playbook` row now names the static copy on `/shared` (LB-Q36).
+  - **LB-Q49, "Yes":** librarian adds `locksmith` to agentic_workflow's `GLOSSARY.md` "Builder" list on a docs branch, for the user's read before it merges.
