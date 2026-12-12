@@ -3,6 +3,8 @@
 Usage: python -I style-audit-report.py <script.txt> <owners.tsv> <drop.txt>
 owners.tsv: <path prefix>\t<owner>, the first matching prefix wins.
 drop.txt: findings judged false, one "path:line: rule" per line.
+A path starting src/, aw/ or pp/ is shown with its repo's name and without
+that prefix; any other path is shown as it is.
 """
 import collections
 import re
@@ -56,8 +58,11 @@ for owner in sorted(by_owner):
     print("## %s: %d page%s, %d findings\n" % (
         owner, len(pages), "" if len(pages) == 1 else "s", total))
     for path in sorted(pages):
-        repo = next(r for k, r in REPO.items() if path.startswith(k))
-        print("- **%s`%s`:**" % (repo, path.split("/", 1)[1]))
+        prefix = next((k for k in REPO if path.startswith(k)), None)
+        if prefix:
+            print("- **%s`%s`:**" % (REPO[prefix], path[len(prefix):]))
+        else:
+            print("- **`%s`:**" % path)
         for rule in sorted(pages[path]):
             lines = pages[path][rule]
             r = ranges(lines)
