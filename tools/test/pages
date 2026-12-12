@@ -21,7 +21,9 @@ http://127.0.0.1:8000/imported/infra/poudriere/
 http://127.0.0.1:8000/imported/infra/sandbox-hosts/
 http://127.0.0.1:8000/imported/infra/sylve/
 http://127.0.0.1:8000/imported/infra/sylve/fresh-keys/
+http://127.0.0.1:8000/imported/infra/sylve/key-backup/
 http://127.0.0.1:8000/imported/infra/sylve/prototype/2026-11-15-nested-virt-test/
 http://127.0.0.1:8000/imported/infra/sylve/prototype/PERIMETER/
+http://127.0.0.1:8000/imported/infra/vault/
 http://127.0.0.1:8000/imported/infra/vikunja/
 http://127.0.0.1:8000/imported/infra/zulip/
