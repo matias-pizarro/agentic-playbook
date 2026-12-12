@@ -35,7 +35,12 @@ uv run mkdocs build --strict -f docs-site/static.yml -d /shared/agentic-workflow
 
 ## Writing here
 
-Each writer works on a branch named as agentic_workflow's rules.md rule 9 says, `<kind>/<id>-<slug>` for a work item in the tracker and `<kind>/<slug>` otherwise, in its own worktree; seat `librarian` merges into `main` with `git merge --no-ff` once the strict build passes on the branch. A new page needs a line in `docs-site/nav.md`, added in the same commit: the strict build fails on a page missing from the nav, and on a nav glob matching nothing.
+- **The branch:** each writer works on a branch named as agentic_workflow's rules.md rule 9 says, `<kind>/<id>-<slug>` for a work item in the tracker and `<kind>/<slug>` otherwise, in its own worktree.
+- **A new page:** it needs a line in `docs-site/nav.md`, added in the same commit. The strict build fails on a page missing from the nav, and on a nav glob matching nothing.
+- **The merge:** seat `librarian` merges into `main` with `git merge --no-ff` once three things hold:
+    - the strict build passes on the branch;
+    - the user has read the change;
+    - the lead has authorised the merge (rules.md rule 9), its merge-ready reads included.
 
 ## Librarian's checks
 
