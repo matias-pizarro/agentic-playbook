@@ -114,3 +114,4 @@ The term "remote sandbox" (the user, "it should be `remote sandboxes` instead of
   - **LB-Q49, "Yes":** librarian adds `locksmith` to agentic_workflow's `GLOSSARY.md` "Builder" list on a docs branch, for the user's read before it merges.
   - **LB-Q50, "yes" (15:55 UTC):** the user read `docs/glossary-locksmith` at `24fc984`. It goes to the lead for merge authorisation.
 - The user, librarian pane, 12 Dec 2026 15:19 UTC, **LB-Q51, "Yes":** on `chore/librarian-tools`' code review (Codex, 9 findings, `/shared/agentic-workflow/files/librarian/librarian-tools-review/round-1.md`), librarian fixes findings 1 to 4 and 6 to 8, backlogs 5 and deletes 9, then runs the tools live again before asking for the merge.
+- The user, librarian pane, 12 Dec 2026 15:56 UTC, **LB-Q52, "yes":** `chore/librarian-tools` at `4b5a75e` read and approved to merge into `main` and push.
