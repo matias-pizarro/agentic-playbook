@@ -1,6 +1,6 @@
 """Flag the measurable failures of writing.md's layout rules in Markdown files.
 
-Usage: python -I style-audit.py [--width N] <file.md>...
+Usage: python -I style-audit.py [--outline] <file.md>...
 
 Prints one line per finding: path:line: rule: detail. The rules checked:
   r2  a page with more than three paragraphs and no `##` heading
@@ -33,9 +33,9 @@ def plain(text):
 
 
 def sentences(text):
-    t = ABBR.sub(lambda m: m.group(0).replace(".", "․"), text)
+    protected = ABBR.sub(lambda abbreviation: abbreviation.group(0).replace(".", "․"), text)
     # A path or version like v2.28.0 or `a.md` holds no sentence end.
-    parts = re.split(r"(?<=[.!?])[\"')\]]*\s+(?=[A-Z0-9`*\"(\[])", t)
+    parts = re.split(r"(?<=[.!?])[\"')\]]*\s+(?=[A-Z0-9`*\"(\[])", protected)
     return [p for p in parts if p.strip()]
 
 
@@ -69,15 +69,15 @@ def blocks(lines):
     while i < n:
         raw = lines[i]
         s = raw.strip()
-        m = re.match(r"^(\s*)(```+|~~~+)", raw)
+        fence_match = re.match(r"^(\s*)(```+|~~~+)", raw)
         if fence:
-            if m and m.group(2)[0] == fence[0] and len(m.group(2)) >= len(fence):
+            if fence_match and fence_match.group(2)[0] == fence[0] and len(fence_match.group(2)) >= len(fence):
                 fence = None
             i += 1
             continue
-        if m:
+        if fence_match:
             flush_para(); flush_item()
-            fence = m.group(2)
+            fence = fence_match.group(2)
             i += 1
             continue
         if in_comment:
@@ -93,7 +93,7 @@ def blocks(lines):
             flush_para(); flush_item()
             i += 1
             continue
-        lm = re.match(r"^(\s*)([-*+]|\d+[.)])\s+(.*)$", raw)
+        list_match = re.match(r"^(\s*)([-*+]|\d+[.)])\s+(.*)$", raw)
         if s.startswith("#"):
             flush_para(); flush_item(); in_list = False
             level = len(s) - len(s.lstrip("#"))
@@ -103,11 +103,11 @@ def blocks(lines):
             if not re.match(r"^\|?[\s:|-]+\|?$", s):
                 for cell in s.strip("|").split("|"):
                     yield_list.append(("cell", i + 1, cell.strip(), 0))
-        elif lm and not (para and not in_list and False):
+        elif list_match:
             flush_para(); flush_item()
             in_list = True
-            item = [lm.group(3)]
-            istart, iindent = i + 1, len(lm.group(1).expandtabs(4))
+            item = [list_match.group(3)]
+            istart, iindent = i + 1, len(list_match.group(1).expandtabs(4))
         elif s.startswith(">"):
             flush_item()
             if not para:
@@ -136,8 +136,8 @@ def blocks(lines):
 
 
 def audit(path, outline=False):
-    with open(path, encoding="utf-8") as fh:
-        lines = fh.read().split("\n")
+    with open(path, encoding="utf-8") as source:
+        lines = source.read().split("\n")
     out = []
     bl = blocks(lines)
     # r6: nesting, from item indents within each run of items

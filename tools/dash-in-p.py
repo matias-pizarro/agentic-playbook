@@ -14,25 +14,24 @@ EXT = ["admonition", "attr_list", "footnotes", "md_in_html", "tables",
        "pymdownx.superfences", "pymdownx.details"]
 
 for path in sys.argv[1:]:
-    with open(path, encoding="utf-8") as fh:
-        html = markdown.markdown(fh.read(), extensions=EXT)
+    with open(path, encoding="utf-8") as source:
+        text = source.read()
+    html = markdown.markdown(text, extensions=EXT)
     for para in re.findall(r"<p>(.*?)</p>", html, flags=re.S):
         if re.search(r"\n(?:[-*+]|\d+[.)]) ", para):
             first = re.sub(r"<[^>]+>", "", para.split("\n", 1)[0])[:70]
             print(f"{path}: {first}")
     fence = False
-    with open(path, encoding="utf-8") as fh:
-        lines = fh.read().split("\n")
+    lines = text.split("\n")
     front = 0
     if lines and lines[0].strip() == "---":     # front matter, not Markdown
         front = next((i for i in range(1, len(lines))
                       if lines[i].strip() == "---"), 0) + 1
-    if True:
-        for n, line in enumerate(lines, 1):
-            if n <= front:
-                continue
-            if re.match(r"^\s*(```|~~~)", line):
-                fence = not fence
-            m = None if fence else re.match(r"^( +)(?:[-*+]|\d+[.)]) ", line)
-            if m and len(m.group(1)) % 4:
-                print(f"{path}:{n}: list item indented {len(m.group(1))} spaces")
+    for line_number, line in enumerate(lines, 1):
+        if line_number <= front:
+            continue
+        if re.match(r"^\s*(```|~~~)", line):
+            fence = not fence
+        indent_match = None if fence else re.match(r"^( +)(?:[-*+]|\d+[.)]) ", line)
+        if indent_match and len(indent_match.group(1)) % 4:
+            print(f"{path}:{line_number}: list item indented {len(indent_match.group(1))} spaces")

@@ -28,7 +28,7 @@ drop = {l.strip() for l in open(drop_txt) if l.strip()}
 by_owner = collections.defaultdict(lambda: collections.defaultdict(
     lambda: collections.defaultdict(list)))
 for line in open(script):
-    m = re.match(r"^(\S+?):(\d+): (r[0-9A-Z]): (.*)$", line.rstrip("\n"))
+    m = re.match(r"^(.+?):(\d+): (r[0-9A-Z]): (.*)$", line.rstrip("\n"))
     if not m:
         continue
     path, ln, rule, _ = m.groups()

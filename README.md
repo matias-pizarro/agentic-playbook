@@ -41,8 +41,15 @@ Each writer works on a branch named as agentic_workflow's rules.md rule 9 says, 
 
 In `tools/`, outside the site. Run each Python one with `.venv/bin/python -I`:
 
-- **`style-audit.py <file.md>...`:** the measurable failures of agentic_workflow's writing.md layout rules, one line per finding; `style-audit-report.py` groups them by owner.
+- **`style-audit.py [--outline] <file.md>...`:** the measurable failures of agentic_workflow's writing.md layout rules, one line per finding; `style-audit-report.py` groups them by owner.
 - **`words-only.py <old.md> <new.md>`:** whether a style sweep keeps the same words, in any order (LB-Q24 (a), LB-Q25).
 - **`dash-in-p.py <file.md>...`:** the lists MkDocs breaks.
 - **`sweep-check.sh <repo> <base> <head> <out dir>`:** the three above on every `.md` file a branch changes.
-- **`test/crawl.sh <base url> test/pages`:** fetches every page the site lists, and every internal link and image on them, and counts the failures. Run it after each build, against the served site; `test/pages` holds the site's pages, under `http://127.0.0.1:8000`, one line each: add a line with each new page.
+- **`test/crawl.sh`:** fetches every page the site lists, and every internal link and image on them, and counts the failures.
+    - **When:** after each build, against the site served by step 6:
+
+        ```sh
+        sh tools/test/crawl.sh http://127.0.0.1:8000 tools/test/pages
+        ```
+
+    - **`tools/test/pages`:** the site's pages, under `http://127.0.0.1:8000`, one line each. Add a line with each new page.
