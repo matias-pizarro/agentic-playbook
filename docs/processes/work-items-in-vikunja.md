@@ -1,6 +1,6 @@
 # Work items in Vikunja
 
-The team's work items are tasks in production Vikunja, at `https://vikunja.dkl.cat/`. The decision is ADR-0010 in src (`docs/adr/0010-work-items-live-in-vikunja-with-a-database-audit-log.md`).
+The team's work items are tasks in Vikunja, in jail `vikunja` on `sylve-server`, at `https://vikunja.dkl.cat/`. The decision is ADR-0010 in src (`docs/adr/0010-work-items-live-in-vikunja-with-a-database-audit-log.md`).
 
 ## What
 

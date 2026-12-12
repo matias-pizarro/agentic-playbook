@@ -1,10 +1,10 @@
 # Architecture
 
-How production's components fit together, and why the platform has this shape. Each component's own what, why and how is in its README, under Infrastructure, and the seat that maintains it is in [COMPONENTS.md](../../imported/infra/COMPONENTS.md). The rules every component applies are in [CONSTANTS.md](../../imported/infra/CONSTANTS.md), section "Production". This page states them only to explain them.
+How the components of `agentic-workflows` fit together, and why the platform has this shape. Each component's own what, why and how is in its README, under Infrastructure, and the seat that maintains it is in [COMPONENTS.md](../../imported/infra/COMPONENTS.md). The rules every component applies are in [CONSTANTS.md](../../imported/infra/CONSTANTS.md), section 6. This page states them only to explain them.
 
 ## What
 
-Production is one Hetzner Cloud project, `agentic-workflows`, in Falkenstein (`fsn1`). Its parts are **components**, and each component owns its cloud resources, whichever agent builds it:
+The team's own services run in one Hetzner Cloud project, `agentic-workflows`, in Falkenstein (`fsn1`). Its parts are **components**, and each component owns its cloud resources, whichever agent builds it:
 
 | Component | What it is |
 |---|---|
@@ -13,9 +13,9 @@ Production is one Hetzner Cloud project, `agentic-workflows`, in Falkenstein (`f
 | `vikunja` | The board: Vikunja and its PostgreSQL primary and replica, in jails on `sylve-server`, at `https://vikunja.dkl.cat/`. |
 | `zulip` | The messenger, the phone's way to the seats: `zulip-server`, 10.130.1.12, at `https://zulip.dkl.cat/`. |
 | `poudriere` | The package builds: `poudriere-server`, 10.130.1.13, running Sylve, whose jails build FreeBSD packages and serve them as a signed pkg repo. No server installs from it yet. |
-| `playbook` | This site, served locally. |
+| `playbook` | This site: a static copy on the shared volume, `/shared/agentic-workflow/html/playbook/`, built after each merge and import, with no server (LB-Q36). |
 
-![The production platform](platform.svg)
+![The platform in agentic-workflows](platform.svg)
 
 How a request travels through it, and how a certificate is renewed: [Request journeys](request-journeys.md).
 
@@ -34,7 +34,7 @@ Dashed lines run inside WireGuard. Every client is a WireGuard peer of the basti
 - **No web port on the internet.** Every web UI is served on the private network only, to WireGuard peers. The reverse proxy, a jail on `sylve-server`, serves Vikunja and Zulip at 10.130.1.10:443 and Sylve at 10.130.1.11:443, telling them apart by name (SNI). Their certificates come from Let's Encrypt by DNS-01, so no port is opened for them ([SECURITY.md](../../imported/infra/SECURITY.md) "Exposure", and [CONSTANTS.md](../../imported/infra/CONSTANTS.md) "Certificates"; PA-Q103, PA-Q121).
 - **Deploys go through WireGuard too.** Agents deploy from their own peer, not by ssh forwarded through the bastion, so the bastion holds no component's key (PA-Q23, PA-Q41).
 - **Servers are disposable; state lives on cloud disks.** Each server's state is on its own cloud disk: `net-state`, `sylve-state` (every jail's data), `zulip-state` and `poudriere-state` (the builds, the packages and the signing key). Rebuilding a server keeps its state, and wiping the state is a decision of its own (the user, 15 Nov 2026 00:55).
-- **Protected from deletion.** Every resource that Hetzner can protect is protected. Production has no script that deletes anything, and replacing a server is the user's step (PN-Q3).
+- **Protected from deletion.** Every resource that Hetzner can protect is protected. No component's script deletes anything in `agentic-workflows`, and replacing a server is the user's step (PN-Q3).
 - **Owned by components, not by agents.** A resource carries the label `component=<component>` and a name starting `<component>-`, so it stays maintainable after the agent that built it is gone (PA-Q12).
 - **Peers routed, not translated.** A private server sees which WireGuard peer it talks to. The image's ssh rate limit therefore locks out only the peer that trips it, not every peer at once. The peers need no route of their own: the network's default route through the bastion carries their replies (PA-Q49, PN-Q35).
 - **Fixed addresses and names.** Each server, jail and peer has a fixed address, and each server and jail a name under `private.dkl.cat`, all from one table in [CONSTANTS.md](../../imported/infra/CONSTANTS.md) (PA-Q20). The bastion answers these names to the network and to your laptop alone, and a jail's name is never published in public DNS ([net's README](../../imported/infra/net/README.md), "The bastion"; task 218).

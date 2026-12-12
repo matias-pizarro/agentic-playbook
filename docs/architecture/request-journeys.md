@@ -81,7 +81,7 @@ sequenceDiagram
     rect rgba(255, 140, 0, 0.25)
     LE-->>L: challenge, a TXT at _acme-challenge.zulip.dkl.cat
     end
-    L->>H: create the TXT at _acme-challenge.vikunja.cecinestpasundomaine.de<br/>with the validation zone's token, which cannot reach production
+    L->>H: create the TXT at _acme-challenge.vikunja.cecinestpasundomaine.de<br/>with the validation zone's token, which cannot reach agentic-workflows
     rect rgba(255, 140, 0, 0.25)
     L->>H: create the TXT at _acme-challenge.zulip.cecinestpasundomaine.de, the same token
     end
@@ -109,4 +109,4 @@ sequenceDiagram
     Note over L: the certificate and key go to the jail's encrypted dataset and nginx reloads<br/>a failure is mailed to root, which nobody reads, see the backlog
 ```
 
-The CNAME in `dkl.cat` is the delegation. A stolen validation-zone token can obtain certificates for the delegated names, but it touches no production resource.
+The CNAME in `dkl.cat` is the delegation. A stolen validation-zone token can obtain certificates for the delegated names, but it touches no resource in `agentic-workflows`.

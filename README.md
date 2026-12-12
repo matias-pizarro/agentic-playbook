@@ -1,10 +1,10 @@
-# Production playbook
+# The agentic-workflows playbook
 
-How production is built and kept running: the Hetzner Cloud project `agentic-workflows`, its components (net, sylve, vikunja, zulip), its architecture and processes, and the resources catalog.
+How the Hetzner Cloud project `agentic-workflows` is built and kept running: its components (net, sylve, vikunja, zulip, poudriere), its architecture and processes, and the resources catalog.
 
 - **Architecture, Processes**: the platform as it runs and the steps that operate it, kept by seat `librarian`, their facts checked by `architect`.
 - **Infrastructure (from src)**: the infra READMEs and `infra/CONSTANTS.md`, imported from src at the commit `docs-site/mkdocs.yml` names (`extra.src_commit`). Their code and rules live in src; each such page names its commit.
-- **Resources catalog**: every resource in the production project, generated from the project by src's `infra/net/catalog` with the read-only token, at the same src commit; a copy taken when the site was built.
+- **Resources catalog**: every resource in the cloud project `agentic-workflows`, generated from the project by src's `infra/net/catalog` with the read-only token, at the same src commit; a copy taken when the site was built.
 
 The playbook names where each secret lives and never holds one.
 
@@ -20,6 +20,18 @@ Run from the repo root; each command is safe to rerun.
 6. `uv run mkdocs serve -f docs-site/mkdocs.yml`: serves it at <http://127.0.0.1:8000>.
 
 The export `NO_MKDOCS_2_WARNING=true DISABLE_MKDOCS_2_WARNING=true` silences the MkDocs 2.0 banners, as in src.
+
+## Publish it
+
+Once librarian works in a sandbox, the user reads the playbook as files on the shared volume, at `/shared/agentic-workflow/html/playbook/index.html`, rather than from a server (LB-Q36, the user, 4 Dec 2026 21:21). After each merge into `main` and each import, from the repo root, after step 4:
+
+```sh
+uv run mkdocs build --strict -f docs-site/static.yml -d /shared/agentic-workflow/html/playbook
+```
+
+- **What differs from step 5:** `docs-site/static.yml` is `mkdocs.yml` with links that name each page's file, and a search that runs without a server.
+- **Its check:** `.venv/bin/python -I tools/file-links.py /shared/agentic-workflow/html/playbook` reads every relative link and image on every page, and counts those whose file is missing.
+- **When the user sees it:** within about 10 s of the build, while their WireGuard peer and rclone mount are up.
 
 ## Writing here
 

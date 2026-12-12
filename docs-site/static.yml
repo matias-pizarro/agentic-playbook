@@ -1,0 +1,12 @@
+# The playbook as static files, opened from the shared volume over file://
+# (LB-Q36, the user, librarian pane, 4 Dec 2026 21:21). It is mkdocs.yml
+# with two changes: links name each page's file, and the search runs
+# without a server. Build it with -d, as the README's "Publish it" says.
+INHERIT: mkdocs.yml
+use_directory_urls: false
+# A child's list replaces its parent's, so the parent's plugins are repeated.
+plugins:
+  - search
+  - offline
+  - literate-nav:
+      nav_file: docs-site/nav.md
