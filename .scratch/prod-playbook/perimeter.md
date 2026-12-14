@@ -117,3 +117,4 @@ The term "remote sandbox" (the user, "it should be `remote sandboxes` instead of
 - The user, librarian pane, 12 Dec 2026 15:56 UTC, **LB-Q52, "yes":** `chore/librarian-tools` at `4b5a75e` read and approved to merge into `main` and push.
     - **The lead, 15:57 UTC:** it merged as `449b58e` without the lead's authorisation, against rule 9. No undo was asked. From then on, `main` merges only on the lead's authorisation.
 - The user, librarian pane, 12 Dec 2026 16:00 UTC, **LB-Q53, "yta":** the README's "Writing here" fix on `docs/readme-merge-authorisation` (`67853f4`) is read. It goes to the lead for merge authorisation.
+- The user, librarian pane, 14 Dec 2026 19:50 UTC, **LB-Q54, "yes":** `docs/deploy-certificate-step` (`67bd800`) is read. It adds a deploy's certificate step to "Deploying a component" and "Root by the user's signature" to the overview (LS-Q16; the 14 Dec drift read, row 1). It goes to the lead for merge authorisation.
