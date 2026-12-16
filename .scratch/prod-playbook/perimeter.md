@@ -124,3 +124,5 @@ The term "remote sandbox" (the user, "it should be `remote sandboxes` instead of
 - The user, librarian pane, 16 Dec 2026 21:41 UTC, **a standing principle for all documentation:** "these points need to be clear guiding principles you apply throughout all documentation: Do not prioritize conciseness over clarity and readability. Use verbs. Use multiple sentences. use lists and bullet points".
     - **What it means for librarian:** every doc librarian writes follows it, and Docs' checks (rule 9, the weekly drift read) hold every doc to it, sending each passage that fails it to its owner.
     - **The written standard:** `agentic_workflow/docs/writing.md` is coach's (Methodology, rule 16), so librarian sends coach the user's words for it.
+- The user, librarian pane, 16 Dec 2026 21:43 UTC, **LB-Q57, "yes":** the rewritten "Cloud project" entry (`7d780fd2`) is read. It goes to the lead for merge authorisation.
+- The user, librarian pane, 16 Dec 2026 21:43 UTC, **a request for tonight's window:** "Please review all documentation and apply those principles as part of tonight's unattended window". Passed to the lead, who runs the window's grill.
