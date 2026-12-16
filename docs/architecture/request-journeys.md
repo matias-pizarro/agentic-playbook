@@ -64,7 +64,7 @@ Sylve's UI follows the Vikunja journey to 10.130.1.11:443, from Sylve's peers, t
 
 Nothing comes into the network. Every connection goes outward through the NATs, and Let's Encrypt checks only public DNS at Hetzner. Port 80 is closed ([SECURITY.md](../../imported/infra/SECURITY.md), "Exposure", and [CONSTANTS.md](../../imported/infra/CONSTANTS.md), "Certificates").
 
-From `sylve-server`'s next `start`, the proxy jail reaches out by two paths alone (Vikunja task 238; [sylve's README](../../imported/infra/sylve/README.md), "Why", "The jails' egress"):
+Since `sylve-server`'s start of 15 Dec 2026, the proxy jail reaches out by two paths alone (Vikunja task 238; [sylve's README](../../imported/infra/sylve/README.md), "Why", "The jails' egress"):
 
 - **HTTPS:** through the egress jail, which connects only to `acme-v02.api.letsencrypt.org` and `api.hetzner.cloud`.
 - **DNS:** straight to the zones' three name servers, each pinned by address. The proxy jail has no resolver.
