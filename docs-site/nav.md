@@ -1,6 +1,10 @@
 # Site nav
 
-Read by mkdocs-literate-nav. Paths are relative to the repo root. Every markdown file outside the excluded directories needs a place here. prod-architect's sections, Architecture, Processes and Technical details, go after the Glossary; each writer adds its lines with its first page, since a glob matching nothing fails the strict build.
+The plugin mkdocs-literate-nav reads this page to build the site's menu. This page holds no other list, since the plugin reads a list as the menu.
+
+Paths are relative to the repository's root. Every Markdown file outside the excluded folders needs a place here.
+
+The sections Architecture, Processes and Technical details go after the Glossary. Each writer adds its lines with its first page, because a pattern that matches no file fails the strict build.
 
 - [Home](README.md)
 - [Glossary](GLOSSARY.md)
