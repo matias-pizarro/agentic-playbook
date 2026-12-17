@@ -129,3 +129,8 @@ The term "remote sandbox" (the user, "it should be `remote sandboxes` instead of
 - The user, librarian pane, 16 Dec 2026 22:27 UTC, **LB-Q58 and LB-Q59, "yta":**
     - **LB-Q58:** the documentation window leaves `.scratch/` and the changelogs out, and reviews the 72 current pages alone.
     - **LB-Q59:** every rewrite stays unmerged until the user's morning read; no merge is granted in the window.
+- The user, librarian pane, 17 Dec 2026, on the window's rewrite of agentic_workflow's glossary, **how far item 11 goes:**
+    - **06:40:** "before was better, there was a verb. making it active instead of passive wasn't an improvement in this case ( thought it often can be)".
+    - **06:45:** "This change doesn;'t clarify anything, it only introduces a more contrived turn of phrase. The original was good already and remains better".
+    - **What librarian takes from it:** rewrite only what crowds. A sentence that already has its verb, and reads clearly, stays as it is. A passive stays where it keeps the page's subject in front. Both glossaries were restored that way (src `88798c46`, agentic_workflow `9ade1cc`), and sent to coach for `writing.md`.
+- The user, librarian pane, 17 Dec 2026 06:47, **the morning review on one page:** "I want to be able to review everyting on one html page. [the review page] is full of links I need to follow". The page now holds every section inline, before and after, with no link to follow.
