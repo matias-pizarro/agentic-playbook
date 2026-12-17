@@ -1,10 +1,17 @@
 # Request journeys
 
-How an incoming request travels through the network, and how a certificate is renewed. Plain arrows are `vikunja.dkl.cat`. Each orange band, just below an arrow, is the same step for `zulip.dkl.cat`. Both run today (PA-Q122; Vikunja tasks 194 and 195, done).
+This page shows how an incoming request travels through the network, and how a certificate is renewed.
+
+How to read the diagrams:
+
+- **A plain arrow** is a step for `vikunja.dkl.cat`.
+- **An orange band,** just below an arrow, is the same step for `zulip.dkl.cat`.
+
+Both journeys run today (PA-Q122; Vikunja tasks 194 and 195, done).
 
 ## A user's request
 
-Everything is on the private network. The only door from the internet is WireGuard on the bastion. A peer's own address is kept as far as `sylve-server`, so each layer filters by who it really is ([SECURITY.md](../../imported/infra/SECURITY.md), "Exposure", and [CONSTANTS.md](../../imported/infra/CONSTANTS.md), "Deploys into the private network").
+Everything is on the private network. The only door from the internet is WireGuard on the bastion. A peer keeps its own address as far as `sylve-server`, so each layer can filter by who the peer really is ([SECURITY.md](../../imported/infra/SECURITY.md), "Exposure", and [CONSTANTS.md](../../imported/infra/CONSTANTS.md), "Deploys into the private network").
 
 ```mermaid
 sequenceDiagram
@@ -58,11 +65,14 @@ sequenceDiagram
     end
 ```
 
-Sylve's UI follows the Vikunja journey to 10.130.1.11:443, from Sylve's peers, to the proxy's port 443. The agents reach both names the same way, from `vikunja-agents` (10.131.0.4).
+Two more journeys follow the same path:
+
+- **Sylve's UI:** Sylve's peers reach it at 10.130.1.11:443, and their requests go to the proxy's port 443, as Vikunja's do.
+- **The agents:** they reach both names the same way, from their peer `vikunja-agents` (10.131.0.4).
 
 ## A certificate renewal (DNS-01)
 
-Nothing comes into the network. Every connection goes outward through the NATs, and Let's Encrypt checks only public DNS at Hetzner. Port 80 is closed ([SECURITY.md](../../imported/infra/SECURITY.md), "Exposure", and [CONSTANTS.md](../../imported/infra/CONSTANTS.md), "Certificates").
+Nothing comes into the network during a renewal. Every connection goes outward, through the NATs, and Let's Encrypt checks only the public DNS at Hetzner. Port 80 stays closed ([SECURITY.md](../../imported/infra/SECURITY.md), "Exposure", and [CONSTANTS.md](../../imported/infra/CONSTANTS.md), "Certificates").
 
 Since `sylve-server`'s start of 15 Dec 2026, the proxy jail reaches out by two paths alone (Vikunja task 238; [sylve's README](../../imported/infra/sylve/README.md), "Why", "The jails' egress"):
 
@@ -114,4 +124,4 @@ sequenceDiagram
     Note over L: the certificate and key go to the jail's encrypted dataset and nginx reloads<br/>a failure is mailed to root, which nobody reads, see the backlog
 ```
 
-The CNAME in `dkl.cat` is the delegation. A stolen validation-zone token can obtain certificates for the delegated names, but it touches no resource in `agentic-workflows`.
+The CNAME record in `dkl.cat` is what delegates each challenge to the validation zone. So a stolen validation-zone token can obtain certificates for the delegated names, but it can touch no resource in `agentic-workflows`.
