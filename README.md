@@ -4,12 +4,12 @@ This playbook explains how the Hetzner Cloud project `agentic-workflows` is buil
 
 The site has three parts:
 
-- **Architecture and Processes:** these pages describe the platform as it runs, and the steps that operate it. Seat `librarian` keeps them, and seat `architect` checks their facts.
+- **Architecture and Processes:** these pages describe the platform as it runs, and the steps that operate it. They are kept by seat `librarian`, and their facts are checked by seat `architect`.
 - **Infrastructure (from src):** the infra READMEs and `infra/CONSTANTS.md`, imported from src.
     - The import takes them at the commit that `docs-site/mkdocs.yml` names, in `extra.src_commit`.
     - Their code and rules live in src, and each imported page names its commit.
 - **Resources catalog:** every resource in the cloud project `agentic-workflows`.
-    - Src's `infra/net/catalog` generates it from the project, with the read-only token, at the same src commit.
+    - It is generated from the project by src's `infra/net/catalog`, with the read-only token, at the same src commit.
     - The site shows a copy taken when it was built.
 
 The playbook names where each secret lives, and never holds one.
@@ -93,7 +93,7 @@ The checks live in `tools/`, outside the site. Run each Python one with `.venv/b
 - **`dash-in-p.py <file.md>...`:** it finds the lists that MkDocs breaks.
 - **`sweep-check.sh <repo> <base> <head> <out dir>`:** it runs the three checks above on every `.md` file a branch changes.
 - **`test/crawl.sh`:** it fetches every page the site lists, and every internal link and image on them, and counts the failures.
-    - **When to run it:** after each build, against the site that step 6 serves:
+    - **When to run it:** after each build, against the site served by step 6:
 
         ```sh
         sh tools/test/crawl.sh http://127.0.0.1:8000 tools/test/pages

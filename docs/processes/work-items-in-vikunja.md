@@ -10,7 +10,7 @@ The team's work items are tasks in Vikunja, at `https://vikunja.dkl.cat/`. Vikun
 - **The user works in Vikunja's web UI.**
 - **Each seat works through Pi's Vikunja MCP,** as a bot of its own. The command `operator-setup.sh <seat>` makes the bot's token on the host. Until a seat has its bot, it uses the shared bot `bot-agents-jail`.
 - **Vikunja is reached over WireGuard only, by HTTPS.**
-    - The agents' peer `vikunja-agents` (10.131.0.4) is always up. The bastion holds it to 10.130.1.10:443.
+    - The agents' peer `vikunja-agents` (10.131.0.4) is always up, and is held by the bastion to 10.130.1.10:443.
     - The reverse proxy at that address serves `vikunja.dkl.cat` with a Let's Encrypt certificate ([Architecture](../architecture/overview.md); [SECURITY.md](../../imported/infra/SECURITY.md), "Exposure").
 - **An audit log records every change.**
     - Database triggers record each change to tasks, comments, labels, links, buckets, attachments, assignees and reminders.

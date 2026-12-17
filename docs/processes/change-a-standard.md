@@ -17,7 +17,7 @@ Architect reads a component's work, but never changes it. It reads it at two poi
 - **The perimeter or work item, before the code:** this is the cheapest point to catch a divergence.
 - **The branch, before its merge into `integration`:** architect reads the names, labels, addresses, keys and access, protection, the catalog, the conf, the scripts' shape, and what the component gives to and needs from the others.
 
-Seat `librarian` checks the README's four parts and its diagrams before the same merge (PA-Q39; rules.md rule 16).
+The README's four parts and its diagrams are checked by seat `librarian` before the same merge (PA-Q39; rules.md rule 16).
 
 What happens to the findings:
 
