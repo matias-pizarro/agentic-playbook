@@ -20,4 +20,4 @@ The team's work items are tasks in Vikunja, at `https://vikunja.dkl.cat/`. Vikun
 ## Why
 
 - **One board for all open work.** You can filter it by component, effort and importance, and the user can read it outside the agents' jail. Statuses no longer drift in files (ADR-0010).
-- **A narrower path than deploys take.** The agents reach Vikunja on one address and one port, always up. `prod-agt-deploy`, by contrast, reaches the whole network, but only during a deploy.
+- **A narrower path than deploys take.** The agents reach Vikunja on one address and one port, always up. The deploy peer `agents`, by contrast, reaches the whole network, but only during a deploy, and only from the session `sandbox-host-1-1`.
