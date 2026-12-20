@@ -113,4 +113,7 @@ Some resources carry no component label, and no component changes them:
 - the server images;
 - the records the zone held before it came into the project ([CONSTANTS.md](../../imported/infra/CONSTANTS.md), PA-Q31).
 
-The read-write token is meant to exist only for a deploy, and the user is meant to delete it after. It has been kept since 15 Nov 2026, which is a known gap ([SECURITY.md](../../imported/infra/SECURITY.md), "Known gaps").
+The read-write token exists only for a deploy. The user makes one for each deploy and deletes it after (AR-Q112 (a); [SECURITY.md](../../imported/infra/SECURITY.md), "The read-write token of `agentic-workflows`").
+
+- **One token kept for now:** the session `sandbox-host-1-1` has kept its read-write token since task 270's A10. It goes right after the move's B4 (HM-Q128).
+- **Until then:** every seat in that session can delete or rebuild every server in `agentic-workflows`.
