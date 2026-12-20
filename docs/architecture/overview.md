@@ -31,7 +31,7 @@ Notes on the table:
 In the diagram, dashed lines run inside WireGuard. Every client is a WireGuard peer of the bastion:
 
 - **Your laptop** (10.131.0.2) reaches every server.
-- **The deploy peer** `agents` (10.131.0.3) is the interface `deploy` on `sandbox-host-1`. It is up only for deploys, and only the session `sandbox-host-1-1` reaches through it.
+- **The deploy peer** `agents` (10.131.0.3) is the interface `deploy` on `sandbox-host-1`. It is up only for deploys. Among the host's sandboxes, only the session `sandbox-host-1-1` reaches through it. Root on the host reaches through it too.
 - **Three peers are held by the bastion to 10.130.1.10:443**, which is the proxy's address for Vikunja and Zulip:
     - `vikunja-agents` (10.131.0.4) gives the agents HTTPS and MCP access, and is always up;
     - your phone (10.131.0.5);
