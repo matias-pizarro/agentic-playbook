@@ -24,7 +24,7 @@ The seat runs its steps from the session `sandbox-host-1-1`. That session is the
 
 ## The steps
 
-1. **The go for the spend (the user).** The user gives the seat the go for the spend, in the seat's pane, and keeps the read-write token in place.
+1. **The go for the spend (the user).** The user gives the seat the go for the spend, in the seat's pane. The user then makes a read-write token for this deploy sitting, and deletes it at step 10, after the sitting's last deploy (AR-Q112 (a)).
     - **Why:** nothing is created in `agentic-workflows` without it.
 2. **The deploy peer up (the user).** The deploy peer is `agents`, 10.131.0.3, the WireGuard interface `deploy` on `sandbox-host-1`. The user brings it up from a checkout of src:
 
@@ -48,7 +48,7 @@ The seat runs its steps from the session `sandbox-host-1-1`. That session is the
     - **Why:** a failed first deploy can still be thrown away, but a protected resource no longer can (PA-Q42).
 9. **The catalog (the seat).** The seat writes the catalog again, with `infra/net/catalog infra/net/prod.conf` (net's README).
     - **Why:** the catalog then shows `agentic-workflows` as it stands.
-10. **The deploy peer down, and the token deleted (the user).** The user brings the deploy peer down, then deletes the read-write token in the Console:
+10. **The deploy peer down, and the token deleted (the user).** The user brings the deploy peer down. After the sitting's last deploy, the user also deletes the read-write token in the Console:
 
     ```bash
     ssh root@sandbox-host-1 sh -s -- down < infra/net/deploy-peer.sh
