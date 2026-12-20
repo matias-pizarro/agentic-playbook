@@ -33,10 +33,10 @@ style acts      line: (pattern: dash-dot, thickness: thin)
 node fw "net-firewall" (inside top, align: left)  style: firewall  padding-left: 4
 node fw.icon  icon: firewall  1 left of fw text  join-with: fw text
 node fw.wg "in: 51820/udp / [dim]WireGuard[/dim]"  style: rule
-node host "Agents' host / [dim]interface prod-agt-deploy, up for a deploy;[/dim] / [dim]pf rewrites the source to 10.131.0.3[/dim]" (inside top, align: left)  style: peer
+node host "sandbox-host-1 / [dim]interface deploy, up for a deploy;[/dim] / [dim]pf rewrites the source to 10.131.0.3[/dim]" (inside top, align: left)  style: peer
   12 left of fw  even with fw.wg
 node host.icon  icon: laptop  1 left of host text  join-with: host text
-node agent "Seat's script / [dim]in the agents' jail, 10.250.0.2:[/dim] / [dim]ssh root@10.130.1.n[/dim]"  style: project
+node agent "Seat's script / [dim]in the session sandbox-host-1-1:[/dim] / [dim]ssh root@10.130.1.n[/dim]"  style: project
   24 left of host  even with host
 node net "net-network  10.130.0.0/16" (inside top, align: left)  style: network  padding-left: 4
   12 right of fw
@@ -52,5 +52,5 @@ edge host -> fw.wg  "WireGuard"  style: tunnel  from: right  to: left
 edge fw.wg -> net.bastion  "WireGuard"  style: tunnel  from: right  to: left
 edge net.bastion -> net.server  "ssh :22"  from: right  to: left
 
-node legend "Replies return over the network's default route via the bastion. The tunnel prod-agt-deploy is up only for a deploy; your laptop's peer 10.131.0.2 takes the same path from its own WireGuard. / Boxes: plain grey = a process (the seat's script); laptop = a WireGuard peer outside the project; brick wall, orange = firewall, one row per rule; blue outline with a network sign = network; green with a server rack = server. Lines: thick blue dashed = WireGuard tunnel; solid = traffic, labelled protocol and port." (wrap: 100)
+node legend "Replies return over the network's default route via the bastion. The deploy peer's interface deploy is up only for a deploy; your laptop's peer 10.131.0.2 takes the same path from its own WireGuard. / Boxes: plain grey = a process (the seat's script); laptop = a WireGuard peer outside the project; brick wall, orange = firewall, one row per rule; blue outline with a network sign = network; green with a server rack = server. Lines: thick blue dashed = WireGuard tunnel; solid = traffic, labelled protocol and port." (wrap: 100)
   shape: none  below agent (gap: wide)  left even with agent
