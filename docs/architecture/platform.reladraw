@@ -83,7 +83,7 @@ node project.zone "zone dkl.cat / [dim]gw-net, <component>.private;[/dim] / [dim
 node project.zone.icon  icon: signpost  1 left of project.zone text  join-with: project.zone text
 
 // The WireGuard peers, each with its own tunnel to its own point of the 51820 row (rule 3).
-node agents "Agents' host  10.131.0.3 / [dim]interface prod-agt-deploy: ssh, deploys only[/dim]" (inside top, align: left)  style: peer
+node agents "Deploy peer agents  10.131.0.3 / [dim]interface deploy on sandbox-host-1: ssh, deploys only[/dim]" (inside top, align: left)  style: peer
   left of project (gap: 18)  even with project.fw.wg
 node agents.icon  icon: laptop  1 left of agents text  join-with: agents text
 node laptop "Your laptop  10.131.0.2 / [dim]ssh to every server, https to the web UIs[/dim]" (inside top, align: left)  style: peer

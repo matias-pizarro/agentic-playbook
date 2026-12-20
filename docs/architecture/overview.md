@@ -31,7 +31,7 @@ Notes on the table:
 In the diagram, dashed lines run inside WireGuard. Every client is a WireGuard peer of the bastion:
 
 - **Your laptop** (10.131.0.2) reaches every server.
-- **The agents' deploy peer** (10.131.0.3), on the interface `prod-agt-deploy`, is up only for deploys.
+- **The deploy peer** `agents` (10.131.0.3) is the interface `deploy` on `sandbox-host-1`. It is up only for deploys. Among the host's sandboxes, only the session `sandbox-host-1-1` reaches through it. Root on the host reaches through it too.
 - **Three peers are held by the bastion to 10.130.1.10:443**, which is the proxy's address for Vikunja and Zulip:
     - `vikunja-agents` (10.131.0.4) gives the agents HTTPS and MCP access, and is always up;
     - your phone (10.131.0.5);
@@ -97,11 +97,13 @@ The bastion answers these names to the network and to your laptop alone. A jail'
 
 ![How a deploy reaches a private server](deploy-flow.svg)
 
-The agents' jail shares the host's network, but it cannot send from a tunnel address. The host's pf therefore rewrites the jail's traffic to the agents' peer address, 10.131.0.3.
+A seat deploys from the session `sandbox-host-1-1`. The sandbox host's pf lets that session alone reach 10.130.0.0/16, and translates its traffic to the deploy peer's address, 10.131.0.3. The peer is the WireGuard interface `deploy` on `sandbox-host-1`, and its private key never leaves that host.
+
+The agents' jail on your laptop has no deploy peer. It reaches the private network only through `vikunja-agents`, held to Vikunja and Zulip.
 
 The bastion routes a peer's traffic into the network untranslated, so a server sees the peer's own address. The network's default route, through the bastion, carries the replies back ([CONSTANTS.md](../../imported/infra/CONSTANTS.md), "Deploys into the private network").
 
-The user brings the agents' tunnel up for a deploy, and down after it. [Deploying a component](../processes/deploy-a-component.md) gives the steps.
+The user brings the deploy peer up for a deploy, and down after it. [Deploying a component](../processes/deploy-a-component.md) gives the steps.
 
 ## What stays the user's
 
