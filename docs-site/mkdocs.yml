@@ -18,7 +18,7 @@ exclude_docs: |
 # The infra pages imported from src at this commit (PP-Q7): the import
 # command in the README reads it, and every imported page names it.
 extra:
-  src_commit: b7b4869ea15a858e13001590a3923d637775391f
+  src_commit: 547c3f37286e79a7156fa6a3f6d053727ca8ee1a
 theme:
   name: material
   # Relative to this file: the note on imported pages.
